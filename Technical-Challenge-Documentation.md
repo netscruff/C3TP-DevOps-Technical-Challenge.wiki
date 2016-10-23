@@ -3,9 +3,10 @@ For the technical challenge I decided to look at automating the deployment of co
 
 # Detailed exposition
 ##Choice of tools or methods
-I choose to look at OpenStack automation primarily due to my experience with setting up OpenStack and familiarity with the OpenStack API. Ansible was chosen due to familiarity with the tool and modules 
+I choose to look at OpenStack automation primarily due to my experience with setting up OpenStack and familiarity with the OpenStack API. Ansible was chosen due to familiarity with the tool and modules support in versions greater than 2.0 for OpenStack automation. I did not have previous experience using the OpenStack module in Ansible prior to working on this challenge.
 ##Choice of language(s)
-Apache Spark was chosen due to previous success our developers had with the project and the simplicity of 
+Apache Spark was chosen due to previous success our developers had with the project and the simplicity of the programming in Spark in contrast to Apache Hadoop. 
 ##Any assumptions made
-Ansible version of 2.0 or greater is required to support the os_server module for creating/deleting instances in OpenStack. Ansible playbooks tested against our development OpenStack installation running the Liberty release of OpenStack which was deployed using Openstack-Ansible. The project I was using for deployment has both a private network and is bridged to our external network.
+Ansible version of 2.0 or greater is required to support the os_server module for creating/deleting instances in OpenStack. Ansible playbooks tested against our development OpenStack installation running the Liberty release of OpenStack which was deployed using Openstack-Ansible. The project I was using for deployment has both a private network and is bridged to our external network. An openrc file should be source prior to running any of the playbooks so the credentials can be read from the environment in the playbooks. The host I used to run the playbooks is a CentOS 6.8 server with Python 2.7 installed and activated via RedHat Software Collections. Ansible and OpenStack clients are installed via pip in a Python virtual environment.
 ##How various components fit together into a usable system
+For the playbooks in this repository, I am launching the playbook 
