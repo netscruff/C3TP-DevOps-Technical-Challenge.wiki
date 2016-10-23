@@ -13,4 +13,5 @@ Due to the time constraints of the challenge, the CI/CD system integration was n
 
 #Discussion of workflow
 In order to run the playbooks the host needs git, python 2.7 and python virtualenv installed. Run the following commands to setup the environment to run the playbook.
+
 `git clone git@github.com:netscruff/C3TP-DevOps-Technical-Challenge.git`
