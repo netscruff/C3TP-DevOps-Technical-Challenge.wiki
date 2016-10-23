@@ -22,4 +22,9 @@ In order to run the playbooks the host needs git, python 2.7 and python virtuale
     ansible-galaxy install -r install_roles.yml
     ansible-playbook site.yml
 
-There are README.md files in each of the subdirectories that explain what each of the files are used for.
+There are README.md files in each of the subdirectories that explain what each of the files are used for. The Ansible playbook in this repository will perform the following actions:
+* Launch three nova compute instances connected to the public network
+* Add the three instances to Ansible dynamic inventory
+* Install Apache Spark on each instance that has been added to the inventory in the spark group
+
+The https://github.com/netscruff/C3TP-DevOps-Technical-Challenge/blob/master/deploy/ansible/roles/create_instances/vars/main.yml file contains some variables that are specific to our OpenStack deployment, namely the instance id for out Ubuntu Trusty cloud image and the id for our public network.
