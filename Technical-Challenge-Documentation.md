@@ -12,6 +12,14 @@ Ansible version of 2.0 or greater is required to support the os_server module fo
 Due to the time constraints of the challenge, the CI/CD system integration was not tested as part of the development of the Ansible playbooks. The client system and the command line execution of the playbooks takes the pace of the CI/CD system. In the completed system with the CI/CD system in place, the CI/CD system would have the credentials necessary in a OpenStack project to launch/destroy instances, configure the networking, clone/pull git repositories and notify staff in the case of broken builds.
 
 #Discussion of workflow
-In order to run the playbooks the host needs git, python 2.7 and python virtualenv installed. Run the following commands to setup the environment to run the playbook.
+In order to run the playbooks the host needs git, python 2.7 and python virtualenv installed. Run the following commands to setup the environment to run the playbook. If you are using a system that doesn't have a Python 2.7 environment activated by default, activate it priory to running these commands. For a CentOS 6.8 system with SCL installed `scl enable python27 bash` would work. An openrc file from a OpenStack project should be sourced before running the Ansible playbook so it has the credentials and API endpoints available to interact with the OpenStack API.
 
-`git clone git@github.com:netscruff/C3TP-DevOps-Technical-Challenge.git`
+    git clone git@github.com:netscruff/C3TP-DevOps-Technical-Challenge.git
+    cd C3TP-DevOps-Technical-Challenge/deploy
+    ./bootstrap.sh
+    source venv/bin/activate
+    cd ansible
+    ansible-galaxy install -r install_roles.yml
+    ansible-playbook site.yml
+
+There are README.md files in each of the subdirectories that explain what each of the files are used for.
